@@ -1,15 +1,15 @@
 # 📚 Publications 
 Full publication list can be found in <a href='https://scholar.google.com/citations?user=iShvJlEAAAAJ'><img src="https://img.shields.io/endpoint?url=https%3A%2F%2Fcdn.jsdelivr.net%2Fgh%2FJerry391%2FJerry391.github.io%40google-scholar-stats%2Fgs_data_shieldsio.json&logo=Google%20Scholar&labelColor=f6f6f6&color=9cf&style=flat&label=citations"></a>
-<div class='paper-box'><div class='paper-box-image'><div><div class="badge">ICLR 2027 · MLCB 2026 Spotlight</div><a href="/HARIBO/"><img src="/HARIBO/static/images/haribo_overview.png" alt="HARIBO learns prior reliability from experimental feedback" width="100%"></a></div></div>
+<div class='paper-box'><div class='paper-box-image'><div><div class="badge">ICLR 2027 · MLCB 2026 Spotlight</div><a href="/HARIBO/"><img src="/HARIBO/static/images/HARIBO-demo.gif" alt="HARIBO learns prior reliability from experimental feedback" width="100%"></a></div></div>
 <div class='paper-box-text' markdown="1">
 
 [HARIBO: When to Trust Your AI Co-Scientist? Learning Prior Reliability in Closed-Loop Bayesian Optimization](/HARIBO/)
 
-Sukwon Yun\*, **Xiaojian Chen\***, Su-In Lee. (\* Equal contribution)
+[Sukwon Yun](https://sukwonyun.github.io/)\*, **[Xiaojian Chen](https://jerry391.github.io/)\***, Su-In Lee. (\* Equal contribution)
 
 HARIBO learns when to exploit, ignore, or invert an AI co-scientist's prior from experimental feedback in Bayesian optimization.
 
-[Project](/HARIBO/) | [Paper](https://arxiv.org/abs/2612.08735) | [Code](https://github.com/suinleelab/HARIBO)
+[Project](/HARIBO/) | [Paper](https://arxiv.org/abs/2612.08735) | [![Code Stars](https://img.shields.io/github/stars/suinleelab/HARIBO?style=social&label=Code%20Stars)](https://github.com/suinleelab/HARIBO)
 
 </div>
 </div>
@@ -69,7 +69,7 @@ Dong Xu, Yingxue Yang, Desheng Gong, **Xiaojian Chen**, Kangming Jin, Heling Jia
 - ``SciVIS`` [Multiuser Collaborative Illustration and Visualization for Volumetric Scientific Data](https://doi.org/10.1002/spe.2935) Richen Liu, Xiaodong Wen, Meng Jiang, Guang Yang, Chuyu Zhang, **Xiaojian Chen**. *Software: Practice and Experience, 51(5):1080-1096, 2021*.
 
 ## 📘 Conferences
-- ``comp+bio`` [When to Trust Your AI Co-Scientist? Learning Prior Reliability in Closed-Loop Bayesian Optimization](https://arxiv.org/abs/2612.08735) Sukwon Yun\*, **Xiaojian Chen\***, Su-In Lee. *ICLR, 2027; MLCB, 2026 (Spotlight)*. [Project](/HARIBO/) | [Code](https://github.com/suinleelab/HARIBO)
+- ``comp+bio`` [When to Trust Your AI Co-Scientist? Learning Prior Reliability in Closed-Loop Bayesian Optimization](https://arxiv.org/abs/2612.08735) [Sukwon Yun](https://sukwonyun.github.io/)\*, **[Xiaojian Chen](https://jerry391.github.io/)\***, Su-In Lee. *ICLR, 2027; MLCB, 2026 (Spotlight)*. [Project](/HARIBO/) | [Code](https://github.com/suinleelab/HARIBO)
 
 - ``comp+bio`` [scMBERT: a Pre-trained Deep Learning Model based on Single-Cell Multiomic Data Representation and Prediction](https://doi.org/10.1609/aaai.v39i28.35242) **Xiaojian Chen**, Kuai Yu, Minzhi Jiang, Cihan Xiao, Ziqi Fu, Weiqiang Zhou. *AAAI, 2025*.
 

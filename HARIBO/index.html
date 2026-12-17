@@ -8,7 +8,7 @@
 
   <meta property="og:title" content="HARIBO — When to Trust Your AI Co-Scientist?">
   <meta property="og:description" content="Learning Prior Reliability in Closed-Loop Bayesian Optimization. ICLR 2027 · MLCB 2026 Spotlight.">
-  <meta property="og:image" content="https://jerry391.github.io/HARIBO/static/images/haribo_overview.png">
+  <meta property="og:image" content="https://jerry391.github.io/HARIBO/static/images/HARIBO-demo.gif">
   <meta property="og:url" content="https://jerry391.github.io/HARIBO/">
   <link rel="canonical" href="https://jerry391.github.io/HARIBO/">
   <meta property="og:type" content="website">
@@ -35,7 +35,7 @@
           </h2>
 
           <div class="is-size-5 publication-authors">
-            <span class="author-block">Sukwon Yun<sup>*</sup>,</span>
+            <span class="author-block"><a href="https://sukwonyun.github.io/">Sukwon Yun</a><sup>*</sup>,</span>
             <span class="author-block"><a href="https://jerry391.github.io/">Xiaojian Chen</a><sup>*</sup>,</span>
             <span class="author-block">
               <a href="https://aims.cs.washington.edu/su-in-lee">Su-In Lee</a>
@@ -87,7 +87,10 @@
 <!-- ------------------------------------------------------------- teaser -->
 <section class="hero teaser">
   <div class="container is-max-desktop">
-    <img src="static/images/haribo_overview.png" alt="HARIBO overview: the prior enters the BO surrogate as one feature whose coefficient is learned from experimental feedback">
+    <video controls autoplay muted loop playsinline preload="metadata" aria-label="HARIBO research demonstration" style="width:100%;height:auto;border-radius:8px">
+      <source src="static/videos/HARIBO-demo.mp4" type="video/mp4">
+      <a href="static/videos/HARIBO-demo.mp4">Download the HARIBO video</a>
+    </video>
     <h2 class="subtitle has-text-centered caption">
       An AI co-scientist scores the candidates <b>once</b>, before any experiment. HARIBO makes that
       score one feature of the Bayesian optimization surrogate and learns its coefficient
@@ -199,6 +202,10 @@
 <section class="section">
   <div class="container is-max-desktop">
     <h2 class="title is-3 has-text-centered">Results</h2>
+    <div class="content">
+      <h3 class="title is-4">Learning from experimental feedback across three domains</h3>
+      <p>The curves below compare cumulative hit recall over ten rounds. HARIBO uses a prior elicited once before the first experiment and updates its reliability from observed outcomes.</p>
+    </div>
     <img src="static/images/results_three_domains.jpg" alt="Cumulative hit recall over ten experimental rounds on gene, protein and antibody tasks">
     <h2 class="subtitle has-text-centered caption">
       Cumulative hit recall over ten experimental rounds. One prior, elicited before round one,
@@ -220,6 +227,19 @@
         </p>
       </div>
     </div>
+  </div>
+</section>
+
+<section class="section is-light-section">
+  <div class="container is-max-desktop content">
+    <h2 class="title is-3 has-text-centered">Reliability and query efficiency</h2>
+    <div class="columns">
+      <div class="column"><h3 class="title is-4">Informative priors</h3><p>HARIBO improves on prior-free BO when prior scores provide useful information beyond candidate features.</p></div>
+      <div class="column"><h3 class="title is-4">Uninformative priors</h3><p>The learned coefficient approaches zero, reducing reliance on guidance unsupported by experimental observations.</p></div>
+      <div class="column"><h3 class="title is-4">Misleading priors</h3><p>Under systematically inverted guidance, HARIBO can learn a negative coefficient and reverse the prior ranking.</p></div>
+    </div>
+    <table><thead><tr><th>Gene-screen query cost</th><th>HARIBO vs. querying every round</th></tr></thead><tbody><tr><td>Model calls</td><td>32–34× fewer</td></tr><tr><td>Tokens</td><td>28–234× fewer</td></tr></tbody></table>
+    <p>These ranges are reported for the gene-screen experiments. See the <a href="https://arxiv.org/abs/2612.08735">paper</a> for individual settings and full comparisons.</p>
   </div>
 </section>
 

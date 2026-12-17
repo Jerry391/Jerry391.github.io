@@ -107,3 +107,11 @@ h1:before, .anchor:before {
     background-color: #00369f;
     font-size: .8em;
 }
+/* Publication cards: readable spacing and consistent linked badges. */
+.paper-box { gap: 1.5rem; align-items: center; }
+.paper-box .paper-box-image { box-sizing: border-box; }
+.paper-box .paper-box-text { flex: 1; min-width: 0; }
+.paper-box .paper-box-text p { margin: 0.65em 0; }
+.paper-box .paper-box-text img[src*="img.shields.io"] { width: auto; height: 20px; display: inline-block; vertical-align: middle; box-shadow: none; }
+.paper-box .badge { max-width: 100%; white-space: normal; box-sizing: border-box; }
+@media (max-width: 767px) { .paper-box { gap: 1rem; } .paper-box .paper-box-image, .paper-box .paper-box-text { width: 100%; max-width: 100%; padding: 0; } }
