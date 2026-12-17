@@ -9,7 +9,7 @@ Full publication list can be found in <a href='https://scholar.google.com/citati
 <!-- - Many [video demos](https://www.bilibili.com/video/BV1be411N7JA) created by the [DiffSinger community](https://github.com/openvpi) are released.
 - This tool was introduced in [a very popular video](https://www.bilibili.com/video/BV1uM411t7ZJ) ( views) on Bilibili! -->
 
-[**Project**]() \| [![Code Stars](https://img.shields.io/github/stars/Jerry391/scMBERT?style=social&label=Code Stars)](https://github.com/Jerry391/scMBERT) <span class='show_paper_citations' data=''></span>
+[![Code Stars](https://img.shields.io/github/stars/Jerry391/scMBERT?style=social&label=Code Stars)](https://github.com/Jerry391/scMBERT) <span class='show_paper_citations' data=''></span>
 </div>
 </div>
 
@@ -22,7 +22,7 @@ Full publication list can be found in <a href='https://scholar.google.com/citati
 <!-- - Many [video demos](https://www.bilibili.com/video/BV1be411N7JA) created by the [DiffSinger community](https://github.com/openvpi) are released.
 - This tool was introduced in [a very popular video](https://www.bilibili.com/video/BV1uM411t7ZJ) ( views) on Bilibili! -->
 
-[**Project**]() \| [![Code Stars](https://img.shields.io/github/stars/junyuchen245/Correlation_Ratio?style=social&label=Code Stars)](https://github.com/junyuchen245/Correlation_Ratio) <span class='show_paper_citations' data=''></span>
+[![Code Stars](https://img.shields.io/github/stars/junyuchen245/Correlation_Ratio?style=social&label=Code Stars)](https://github.com/junyuchen245/Correlation_Ratio) <span class='show_paper_citations' data=''></span>
 </div>
 </div>
 

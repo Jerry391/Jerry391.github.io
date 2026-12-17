@@ -1,9 +1,9 @@
 
-# 🏫 Educations
+# 🏫 Education
 - *2025.09 - Now*, PhD, University of Washington, Seattle.
 - *2023.08 - 2024.08*, Master, Johns Hopkins University, Baltimore.
 <!-- <img src='/images/logo/jhu.png' style="height: 1.2em;"> -->
-- *2019.09 - 2023.06*, Undergraduate, Nanjing Normal Univeristy, China.
+- *2019.09 - 2023.06*, Undergraduate, Nanjing Normal University, China.
 <!-- <img src='/images/logo/nnu.svg' style="height: 1.2em;"> -->
 <!-- - *2016.09 - 2019.06*, Zhejiang Tiantai High School, China.<img src='/images/logo/ttzx.png' style="height: 1.2em;"> -->
 
@@ -13,7 +13,7 @@
 # 💻 Experience
 - *2024.06 - 2025.05*, Data Analyst, [*ALIVE, Johns Hopkins University*](https://publichealth.jhu.edu/aids-linked-to-the-intravenous-experience). (Advisor: [Jing Sun](https://publichealth.jhu.edu/faculty/3744/jing-sun) and [Gregory D. Kirk](https://publichealth.jhu.edu/faculty/1507/gregory-d-kirk)) <img src='/images/logo/jhu_1.png' style="height: 1.2em;"> <img src='/images/logo/jhph.png' style="height: 1.2em;"> 
 - *2022.06 - 2023.06*, Research Intern, [*AGIS, Chinese Academy of Agricultural Sciences*](https://agis.caas.cn/en/index.htm). (Advisor: [Weihua Pan](https://agis.caas.cn/en/research/principalinvestigator/253198.htm))<img src='/images/logo/caas.png' style="height: 1.2em;"> <img src='/images/logo/agis.png' style="height: 1.2em;">
-- *2020.02 - 2022.06*, Research Intern, [*DTXR, Nanjing Normal Unviersity*](https://dabigtou.github.io/richenliu/). (Advisor: [Richen Liu](https://dabigtou.github.io/richenliu/))
+- *2020.02 - 2022.06*, Research Intern, [*DTXR, Nanjing Normal University*](https://dabigtou.github.io/richenliu/). (Advisor: [Richen Liu](https://dabigtou.github.io/richenliu/))
 
 # 📝 Academic Service
 ## Teaching Assistant
