@@ -1,3 +1,5 @@
 jsonpickle==4.0.5
 scholarly==1.7.11
 httpx==0.23.3
+# scholarly 1.7.11 imports bibtexparser.bibdatabase, removed in bibtexparser 2.x
+bibtexparser==1.4.4

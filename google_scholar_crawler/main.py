@@ -5,8 +5,8 @@ from datetime import datetime
 import os
 import time
 
-max_attempts = 100
-wait_seconds = 600  # 10 minutes
+max_attempts = 20
+wait_seconds = 60
 
 for attempt in range(1, max_attempts + 1):
     try:
@@ -22,9 +22,10 @@ for attempt in range(1, max_attempts + 1):
         break  # Exit loop on first success
     except Exception as e:
         print(f"Attempt {attempt} failed with error: {e}")
-        time.sleep(wait_seconds)
+        if attempt < max_attempts:
+            time.sleep(wait_seconds)
 else:
-    print("All 100 attempts failed.")
+    raise SystemExit(f"All {max_attempts} attempts failed.")
 
 name = author['name']
 author['updated'] = str(datetime.now())
