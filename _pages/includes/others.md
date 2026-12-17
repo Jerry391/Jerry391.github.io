@@ -12,7 +12,7 @@
 
 # 💻 Experience
 - *2024.06 - 2025.05*, Data Analyst, [*ALIVE, Johns Hopkins University*](https://publichealth.jhu.edu/aids-linked-to-the-intravenous-experience). (Advisor: [Jing Sun](https://publichealth.jhu.edu/faculty/3744/jing-sun) and [Gregory D. Kirk](https://publichealth.jhu.edu/faculty/1507/gregory-d-kirk)) <img src='/images/logo/jhu_1.png' style="height: 1.2em;"> <img src='/images/logo/jhph.png' style="height: 1.2em;"> 
-- *2022.06 - 2023.06*, Research Intern, [*AGIS, Chinese Academy of Agricultural Sciences*](https://agis.caas.cn/en/index.htm). (Advisor: [Weihua Pan](https://agis.caas.cn/en/research/principalinvestigator/253198.htm))<img src='/images/logo/caas.png' style="height: 1.2em;"> <img src='/images/logo/agis.png' style="height: 1.2em;">
+- *2022.06 - 2023.06*, Research Intern, [*AGIS, Chinese Academy of Agricultural Sciences*](https://agis.caas.cn/en/index.htm). (Advisor: [Weihua Pan](https://agis.caas.cn/en/Research/ot/otrp/ef099214563f40be87e753ccccb2cd47.htm))<img src='/images/logo/caas.png' style="height: 1.2em;"> <img src='/images/logo/agis.png' style="height: 1.2em;">
 - *2020.02 - 2022.06*, Research Intern, [*DTXR, Nanjing Normal University*](https://dabigtou.github.io/richenliu/). (Advisor: [Richen Liu](https://dabigtou.github.io/richenliu/))
 
 # 📝 Academic Service

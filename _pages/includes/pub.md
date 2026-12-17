@@ -35,7 +35,7 @@ Dong Xu, Yingxue Yang, Desheng Gong, **Xiaojian Chen**, Kangming Jin, Heling Jia
 <!-- - Many [video demos](https://www.bilibili.com/video/BV1be411N7JA) created by the [DiffSinger community](https://github.com/openvpi) are released.
 - This tool was introduced in [a very popular video](https://www.bilibili.com/video/BV1uM411t7ZJ) ( views) on Bilibili! -->
 
-[**Project**](https://43.139.112.84/go-kegg-pfam-index) \| [![Code Stars](https://img.shields.io/github/stars/simon19891216/GFAP?style=social&label=Code Stars)](https://github.com/simon19891216/GFAP) <span class='show_paper_citations' data='iShvJlEAAAAJ:Y0pCki6q_DkC'></span>
+[![Code Stars](https://img.shields.io/github/stars/simon19891216/GFAP?style=social&label=Code Stars)](https://github.com/simon19891216/GFAP) <span class='show_paper_citations' data='iShvJlEAAAAJ:Y0pCki6q_DkC'></span>
 </div>
 </div>
 
