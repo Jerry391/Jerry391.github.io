@@ -3,7 +3,7 @@ Full publication list can be found in <a href='https://scholar.google.com/citati
 <div class='paper-box'><div class='paper-box-image'><div><div class="badge">ICLR 2027 · MLCB 2026 Spotlight</div><a href="/HARIBO/"><img src="/HARIBO/static/images/HARIBO-demo.gif" alt="HARIBO learns prior reliability from experimental feedback" width="100%"></a></div></div>
 <div class='paper-box-text' markdown="1">
 
-[HARIBO: When to Trust Your AI Co-Scientist? Learning Prior Reliability in Closed-Loop Bayesian Optimization](/HARIBO/)
+[When to Trust Your AI Co-Scientist? Learning Prior Reliability in Closed-Loop Bayesian Optimization](/HARIBO/)
 
 [Sukwon Yun](https://sukwonyun.github.io/)\*, **[Xiaojian Chen](https://jerry391.github.io/)\***, Su-In Lee. (\* Equal contribution)
 

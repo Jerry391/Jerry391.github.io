@@ -22,7 +22,7 @@ body {
 .hero { padding-top: 3rem; }
 
 .publication-title {
-  letter-spacing: 0.06em;
+  letter-spacing: -0.02em;
   font-weight: 800;
   margin-bottom: 0.4rem !important;
 }
