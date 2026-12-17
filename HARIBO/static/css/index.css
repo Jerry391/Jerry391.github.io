@@ -1,0 +1,147 @@
+/* HARIBO project page — layout in the spirit of the Nerfies academic page template
+   (https://github.com/nerfies/nerfies.github.io, CC BY-SA 4.0), written for this paper. */
+
+:root {
+  --ink: #1b2a41;
+  --teal: #0f7b6c;
+  --teal-soft: #e4f3f0;
+  --rule: #e6e9ee;
+  --muted: #5b6b7c;
+}
+
+body {
+  font-family: 'Noto Sans', 'Google Sans', system-ui, -apple-system, sans-serif;
+  color: var(--ink);
+  background: #fff;
+}
+
+.title, .subtitle, .publication-title { font-family: 'Google Sans', 'Noto Sans', sans-serif; }
+.title, h2.title, h3.title { color: var(--ink); }
+
+/* ----------------------------------------------------------------- hero */
+.hero { padding-top: 3rem; }
+
+.publication-title {
+  letter-spacing: 0.06em;
+  font-weight: 800;
+  margin-bottom: 0.4rem !important;
+}
+
+.publication-subtitle {
+  font-size: 1.45rem;
+  line-height: 1.35;
+  color: var(--ink);
+  margin-bottom: 1.6rem !important;
+}
+
+.publication-subtitle .subtitle-light {
+  font-size: 1.1rem;
+  color: var(--muted);
+  font-weight: 400;
+}
+
+.publication-authors { margin-bottom: 0.35rem; }
+.publication-authors .author-block { margin: 0 0.4rem; }
+.publication-authors a { color: var(--teal); border-bottom: 1px solid transparent; }
+.publication-authors a:hover { border-bottom-color: var(--teal); }
+
+.publication-affiliations { color: var(--muted); margin-bottom: 1rem; }
+.publication-affiliations .footnote { font-size: 0.85rem; }
+
+.publication-venue { margin: 0.9rem 0 1.4rem; }
+
+.venue-tag {
+  display: inline-block;
+  padding: 0.25rem 0.8rem;
+  margin: 0 0.2rem;
+  border-radius: 999px;
+  background: var(--teal-soft);
+  color: var(--teal);
+  font-weight: 600;
+  font-size: 0.9rem;
+  letter-spacing: 0.02em;
+}
+
+.venue-tag-alt { background: #fdeef0; color: #b23a4a; }
+
+.publication-links { margin-top: 0.5rem; }
+.publication-links .link-block { display: inline-block; margin: 0.25rem; }
+.publication-links .button.is-dark {
+  background: var(--ink);
+  border: none;
+  padding-left: 1.1rem;
+  padding-right: 1.1rem;
+}
+.publication-links .button.is-dark:hover { background: var(--teal); }
+
+/* --------------------------------------------------------------- figures */
+.teaser { padding: 1rem 0 0; }
+.teaser img, .section img { width: 100%; display: block; border-radius: 6px; }
+
+.caption {
+  font-size: 0.95rem !important;
+  color: var(--muted);
+  margin-top: 0.9rem !important;
+  line-height: 1.5;
+}
+
+/* ------------------------------------------------------------- sections */
+.is-light-section { background: #f8fafb; border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); }
+
+.tldr {
+  border-left: 4px solid var(--teal);
+  background: var(--teal-soft);
+  padding: 1.1rem 1.4rem;
+  border-radius: 0 6px 6px 0;
+}
+.tldr h3 { color: var(--teal); margin-bottom: 0.6rem; }
+.tldr ul { margin-left: 1.1rem; }
+.tldr li { margin-bottom: 0.35rem; line-height: 1.55; }
+
+/* ------------------------------------------------------------- equation */
+.equation {
+  text-align: center;
+  font-family: Castoro, Georgia, serif;
+  font-size: 1.35rem;
+  padding: 1.1rem;
+  margin: 1.2rem 0;
+  background: #fff;
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+}
+.equation .hl { color: #c0392b; font-weight: 700; }
+
+/* -------------------------------------------------------------- regimes */
+.regimes { display: flex; gap: 0.9rem; margin: 1.6rem 0; flex-wrap: wrap; }
+.regime {
+  flex: 1 1 180px;
+  background: #fff;
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+  padding: 0.9rem 1rem;
+  text-align: center;
+}
+.regime-sign { font-family: Castoro, Georgia, serif; font-size: 1.1rem; color: #c0392b; }
+.regime-name { font-weight: 700; margin: 0.25rem 0; color: var(--ink); }
+.regime-text { font-size: 0.85rem; color: var(--muted); line-height: 1.4; }
+
+/* ----------------------------------------------------------------- code */
+pre {
+  background: #f5f7f9;
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+  font-size: 0.86rem;
+  overflow-x: auto;
+}
+code { color: var(--ink); }
+
+/* --------------------------------------------------------------- footer */
+.footer { background: #fff; border-top: 1px solid var(--rule); padding: 2.5rem 1.5rem 3rem; }
+.footer .content p { color: var(--muted); font-size: 0.9rem; }
+.footer a { color: var(--teal); }
+
+@media screen and (max-width: 768px) {
+  .publication-title { font-size: 2.4rem !important; }
+  .publication-subtitle { font-size: 1.15rem; }
+  .regimes { flex-direction: column; }
+}

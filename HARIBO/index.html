@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>HARIBO — When to Trust Your AI Co-Scientist?</title>
+  <meta name="description" content="HARIBO learns how far to trust an AI co-scientist's prior inside a closed-loop Bayesian optimization campaign: it exploits an informative prior, ignores an uninformative one, and inverts a misleading one.">
+
+  <meta property="og:title" content="HARIBO — When to Trust Your AI Co-Scientist?">
+  <meta property="og:description" content="Learning Prior Reliability in Closed-Loop Bayesian Optimization. ICLR 2027 · MLCB 2026 Spotlight.">
+  <meta property="og:image" content="https://jerry391.github.io/HARIBO/static/images/haribo_overview.png">
+  <meta property="og:url" content="https://jerry391.github.io/HARIBO/">
+  <link rel="canonical" href="https://jerry391.github.io/HARIBO/">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link href="https://fonts.googleapis.com/css?family=Google+Sans|Noto+Sans|Castoro" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma@0.9.4/css/bulma.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
+  <link rel="stylesheet" href="static/css/index.css">
+</head>
+<body>
+
+<!-- ---------------------------------------------------------------- hero -->
+<section class="hero">
+  <div class="hero-body">
+    <div class="container is-max-desktop">
+      <div class="columns is-centered">
+        <div class="column has-text-centered">
+          <h1 class="title is-1 publication-title">HARIBO</h1>
+          <h2 class="subtitle publication-subtitle">
+            When to Trust Your AI Co-Scientist?<br>
+            <span class="subtitle-light">Learning Prior Reliability in Closed-Loop Bayesian Optimization</span>
+          </h2>
+
+          <div class="is-size-5 publication-authors">
+            <span class="author-block">Sukwon Yun<sup>*</sup>,</span>
+            <span class="author-block"><a href="https://jerry391.github.io/">Xiaojian Chen</a><sup>*</sup>,</span>
+            <span class="author-block">
+              <a href="https://aims.cs.washington.edu/su-in-lee">Su-In Lee</a>
+            </span>
+          </div>
+
+          <div class="is-size-6 publication-affiliations">
+            <span class="author-block">University of Washington</span>
+            <br><span class="footnote"><sup>*</sup> equal contribution</span>
+          </div>
+
+          <div class="publication-venue">
+            <span class="venue-tag">ICLR 2027</span>
+            <span class="venue-tag venue-tag-alt">MLCB 2026 Spotlight</span>
+          </div>
+
+          <div class="publication-links">
+            <span class="link-block">
+              <a href="https://arxiv.org/abs/2612.08735" class="external-link button is-normal is-rounded is-dark">
+                <span class="icon"><i class="ai ai-arxiv"></i></span>
+                <span>arXiv</span>
+              </a>
+            </span>
+            <span class="link-block">
+              <a href="https://arxiv.org/pdf/2612.08735" class="external-link button is-normal is-rounded is-dark">
+                <span class="icon"><i class="fas fa-file-pdf"></i></span>
+                <span>Paper</span>
+              </a>
+            </span>
+            <span class="link-block">
+              <a href="https://github.com/suinleelab/HARIBO" class="external-link button is-normal is-rounded is-dark">
+                <span class="icon"><i class="fab fa-github"></i></span>
+                <span>Code</span>
+              </a>
+            </span>
+            <span class="link-block">
+              <a href="https://github.com/suinleelab/HARIBO/blob/main/data/sources.csv" class="external-link button is-normal is-rounded is-dark">
+                <span class="icon"><i class="fas fa-database"></i></span>
+                <span>Data</span>
+              </a>
+            </span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ------------------------------------------------------------- teaser -->
+<section class="hero teaser">
+  <div class="container is-max-desktop">
+    <img src="static/images/haribo_overview.png" alt="HARIBO overview: the prior enters the BO surrogate as one feature whose coefficient is learned from experimental feedback">
+    <h2 class="subtitle has-text-centered caption">
+      An AI co-scientist scores the candidates <b>once</b>, before any experiment. HARIBO makes that
+      score one feature of the Bayesian optimization surrogate and learns its coefficient
+      <i>w<sub>π</sub></i> from the measurements that come back.
+    </h2>
+  </div>
+</section>
+
+<!-- --------------------------------------------------------------- tldr -->
+<section class="section is-small">
+  <div class="container is-max-desktop">
+    <div class="tldr">
+      <h3 class="title is-5">tl;dr</h3>
+      <ul>
+        <li>An LLM agent or a foundation model gives a prior over candidates <b>once</b>, before the
+          first experiment — not once per round.</li>
+        <li>HARIBO adds that prior as a single extra feature of a ridge BO surrogate. Its
+          coefficient is <b>not</b> penalized, so it is free to be whatever the data says.</li>
+        <li>Refit every round, the coefficient is a <b>learned trust</b>: positive on an informative
+          prior, near zero on an uninformative one, negative on a systematically misleading one.</li>
+        <li>Asking once instead of every round costs <b>32–34× fewer model calls</b> and
+          <b>28–234× fewer tokens</b> on gene screens.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ----------------------------------------------------------- abstract -->
+<section class="section">
+  <div class="container is-max-desktop">
+    <div class="columns is-centered has-text-centered">
+      <div class="column is-four-fifths">
+        <h2 class="title is-3">Abstract</h2>
+        <div class="content has-text-justified">
+          <p>
+            AI "co-scientists" can accelerate scientific discovery by proposing experimental candidates
+            using knowledge distilled from scientific literature and other pretraining data. However, their
+            guidance can be unreliable on under-studied targets, and the extent to which a model has
+            relevant knowledge of a given target is generally unknown in advance. To address this, we
+            propose HARIBO, a simple and interpretable framework that learns the reliability of an AI
+            co-scientist's prior from experimental observations. Specifically, HARIBO adds the prior as a
+            single feature in a Bayesian optimization (BO) surrogate and learns its coefficient through
+            ridge regression with a closed-form solution. This coefficient provides a direct, interpretable
+            measure of the prior's contribution beyond the candidate features, allowing the surrogate to
+            exploit, ignore, or invert its guidance. Across gene perturbation, protein variant effects, and
+            antibody developability, with priors from LLM agents and domain-specific foundation models,
+            HARIBO improves on BO when the prior is informative and matches it when uninformative. Under a
+            systematically misleading prior, it learns to reverse the guidance and remains above BO, while
+            the evaluated prior-weighting baselines fall below it. HARIBO achieves these results with a
+            prior obtained only once before experiment, using 32-34x fewer calls and 28-234x fewer tokens on
+            gene screens than querying the agent every round. By learning prior reliability from
+            experimental feedback, HARIBO enables AI co-scientists to enter discovery loops more safely and
+            efficiently.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ------------------------------------------------------------- method -->
+<section class="section is-light-section">
+  <div class="container is-max-desktop">
+    <h2 class="title is-3 has-text-centered">One feature, one coefficient</h2>
+    <div class="columns is-centered">
+      <div class="column is-four-fifths content">
+        <p>
+          The surrogate is a ridge regression on the candidate features <i>φ(x)</i>, with the
+          co-scientist's prior <i>π(x)</i> appended as one more column:
+        </p>
+        <div class="equation">
+          ŷ(x) &nbsp;=&nbsp; b &nbsp;+&nbsp; <span class="hl">w<sub>π</sub></span> · π(x)
+          &nbsp;+&nbsp; w<sub>φ</sub><sup>⊤</sup> · φ(x)
+        </div>
+        <p>
+          The feature weights are ridge-penalized, with the penalty chosen by leave-one-out
+          cross-validation every round. The prior's coefficient <i>w<sub>π</sub></i> is left
+          unpenalized, so the data alone decides it, and it has a closed form: regress the
+          residual of <i>y</i> on the residual of <i>π</i>, both taken after the feature fit.
+        </p>
+        <div class="regimes">
+          <div class="regime">
+            <div class="regime-sign">w<sub>π</sub> &gt; 0</div>
+            <div class="regime-name">Exploit</div>
+            <div class="regime-text">the prior is informative, so the loop follows it</div>
+          </div>
+          <div class="regime">
+            <div class="regime-sign">w<sub>π</sub> ≈ 0</div>
+            <div class="regime-name">Ignore</div>
+            <div class="regime-text">the prior is noise, and the loop falls back on plain BO</div>
+          </div>
+          <div class="regime">
+            <div class="regime-sign">w<sub>π</sub> &lt; 0</div>
+            <div class="regime-name">Invert</div>
+            <div class="regime-text">the prior is systematically wrong, so its ranking is read backwards</div>
+          </div>
+        </div>
+        <p>
+          Round one has no labels to learn from, so it spends half of its batch on the prior's top
+          candidates and half at random — the design that identifies <i>w<sub>π</sub></i> fastest.
+          Everything after that is driven by the measurements.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ------------------------------------------------------------ results -->
+<section class="section">
+  <div class="container is-max-desktop">
+    <h2 class="title is-3 has-text-centered">Results</h2>
+    <img src="static/images/results_three_domains.jpg" alt="Cumulative hit recall over ten experimental rounds on gene, protein and antibody tasks">
+    <h2 class="subtitle has-text-centered caption">
+      Cumulative hit recall over ten experimental rounds. One prior, elicited before round one,
+      against an agent re-queried every round and against prior-free Bayesian optimization.
+    </h2>
+    <div class="columns is-centered">
+      <div class="column is-four-fifths content">
+        <p>Evaluated on three closed-loop settings, with datasets as the replication unit:</p>
+        <ul>
+          <li><b>Gene perturbation</b> — 6 CRISPR screens, pools of about 15,000 genes, 128 per round.</li>
+          <li><b>Protein variant effects</b> — 182 ProteinGym deep-mutational-scanning assays.</li>
+          <li><b>Antibody developability</b> — 43 FLAb assays.</li>
+        </ul>
+        <p>
+          Priors come from open LLM agents (Qwen2.5 7B/32B), frontier models (Claude Sonnet 5,
+          Opus 5) and domain foundation models (ESM2). The stress test inverts a prior on purpose:
+          a fixed-weight blend then falls below prior-free BO, while HARIBO's coefficient changes
+          sign and the loop stays ahead of it. See the paper for the full tables.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- --------------------------------------------------------------- code -->
+<section class="section is-light-section">
+  <div class="container is-max-desktop">
+    <h2 class="title is-3 has-text-centered">Code</h2>
+    <div class="columns is-centered">
+      <div class="column is-four-fifths content">
+        <p>
+          The method is about twenty lines. Everything else in the repository is the benchmark
+          around it: the baselines, the elicitation prompts, the agent harness and the data
+          pipeline.
+        </p>
+<pre><code>from haribo import load_task, load_prior, run_task
+
+task  = load_task("gene", "IFNG")
+prior = load_prior(task, "qwen2.5-32b")      # elicited once, before round one
+
+curve = run_task(task, prior, "haribo", seeds=range(20), rounds=10)
+print("Cumulative hit recall:", curve)</code></pre>
+        <p>
+          <a href="https://github.com/suinleelab/HARIBO">github.com/suinleelab/HARIBO</a> ships code
+          only: every dataset is a public download listed with its URL and licence in
+          <code>data/sources.csv</code>, and <code>scripts/download_data.py</code> fetches them.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ------------------------------------------------------------- bibtex -->
+<section class="section" id="BibTeX">
+  <div class="container is-max-desktop content">
+    <h2 class="title is-3">BibTeX</h2>
+    <pre><code>@inproceedings{yun2027haribo,
+  title     = {When to Trust Your {AI} Co-Scientist? Learning Prior Reliability in
+               Closed-Loop Bayesian Optimization},
+  author    = {Yun, Sukwon and Chen, Xiaojian and Lee, Su-In},
+  booktitle = {International Conference on Learning Representations (ICLR)},
+  year      = {2027}
+}</code></pre>
+  </div>
+</section>
+
+<!-- ------------------------------------------------------------- footer -->
+<footer class="footer">
+  <div class="container">
+    <div class="columns is-centered">
+      <div class="column is-8">
+        <div class="content has-text-centered">
+          <p>
+            Code released under the
+            <a href="https://github.com/suinleelab/HARIBO/blob/main/LICENSE">MIT licence</a>.
+            The datasets the code downloads keep their own licences.
+          </p>
+          <p>
+            This webpage template is adapted from
+            <a href="https://github.com/nerfies/nerfies.github.io">Nerfies</a> under a
+            <a href="http://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0 License</a>.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
