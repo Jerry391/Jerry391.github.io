@@ -26,9 +26,8 @@
 [![](https://img.shields.io/github/stars/nnucs/DB2022FALL?style=social&label=Code+Stars)](https://github.com/nnucs/DB2022FALL)
 
 ## Academic Reviewer
-- Journal: Nature Aging
-
-- Conference: AAAI 2026, ICLR Workshop 2025, NeurIPS Workshop 2024
+- Journal: Nature, Nature Aging, Patterns (Cell Press)
+- Conference: NeurIPS Workshop 2026, AAAI 2026, ICLR Workshop 2025, NeurIPS Workshop 2024
 
 
 
