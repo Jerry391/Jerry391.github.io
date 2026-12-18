@@ -13,7 +13,16 @@
     {% if author.pronunciation or author.name_zh %}
       <p class="author__pronunciation">
         {% if author.name_zh %}<span class="author__name-zh" lang="zh-Hans">{{ author.name_zh }}</span>{% endif %}
-        {% if author.pronunciation %}<span class="author__ipa">{{ author.pronunciation }}</span>{% endif %}
+        {% if author.pronunciation %}
+          <span class="author__pinyin">{{ author.pronunciation }}</span>
+        {% endif %}
+        {% if author.pronunciation_audio %}
+          <button type="button" class="author__say" aria-label="Play the pronunciation of the name"
+                  onclick="this.parentNode.querySelector('audio').play()">
+            <i class="fas fa-volume-up" aria-hidden="true"></i> How to pronounce?
+          </button>
+          <audio preload="none" src="{{ author.pronunciation_audio }}"></audio>
+        {% endif %}
       </p>
     {% endif %}
     {% if author.bio %}<p class="author__bio">{{ author.bio }}</p>{% endif %}
