@@ -1,7 +1,7 @@
 # 📚 Publications 
 Full publication list can be found in <a href='https://scholar.google.com/citations?user=iShvJlEAAAAJ'><img src="https://img.shields.io/endpoint?url=https%3A%2F%2Fcdn.jsdelivr.net%2Fgh%2FJerry391%2FJerry391.github.io%40google-scholar-stats%2Fgs_data_shieldsio.json&logo=Google%20Scholar&labelColor=f6f6f6&color=9cf&style=flat&label=citations"></a> <span class="contribution-note"><sup>&#42;</sup> Equal contribution</span>
 
-<div class='paper-box'><div class='paper-box-image'><div><div class="badge">ICLR 2027 · MLCB 2026 Spotlight</div><a href="https://suinleelab.github.io/HARIBO/"><img src="/HARIBO/static/images/HARIBO-demo.gif" alt="HARIBO learns prior reliability from experimental feedback" width="100%"></a></div></div>
+<div class='paper-box'><div class='paper-box-image'><div><div class="badge">ICLR 2027 · MLCB 2026 Spotlight</div><a href="https://suinleelab.github.io/HARIBO/"><img src="images/pub/HARIBO-demo.gif" alt="HARIBO learns prior reliability from experimental feedback" width="100%"></a></div></div>
 <div class='paper-box-text' markdown="1">
 
 [When to Trust Your AI Co-Scientist? Learning Prior Reliability in Closed-Loop Bayesian Optimization](https://suinleelab.github.io/HARIBO/)
