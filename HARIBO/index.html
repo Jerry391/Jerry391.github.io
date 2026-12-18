@@ -195,50 +195,7 @@
   </div>
 </section>
 
-<!-- ------------------------------------------------------------ results -->
-<section class="section">
-  <div class="container is-max-desktop">
-    <h2 class="title is-3 has-text-centered">Results</h2>
-    <div class="content">
-      <h3 class="title is-4">Learning from experimental feedback across three domains</h3>
-      <p>The curves below compare cumulative hit recall over ten rounds. HARIBO uses a prior elicited once before the first experiment and updates its reliability from observed outcomes.</p>
-    </div>
-    <img src="static/images/results_three_domains.jpg" alt="Cumulative hit recall over ten experimental rounds on gene, protein and antibody tasks">
-    <h2 class="subtitle has-text-centered caption">
-      Cumulative hit recall over ten experimental rounds. One prior, elicited before round one,
-      against an agent re-queried every round and against prior-free Bayesian optimization.
-    </h2>
-    <div class="columns is-centered">
-      <div class="column is-four-fifths content">
-        <p>Evaluated on three closed-loop settings, with datasets as the replication unit:</p>
-        <ul>
-          <li><b>Gene perturbation</b> — 6 CRISPR screens, pools of about 15,000 genes, 128 per round.</li>
-          <li><b>Protein variant effects</b> — 182 ProteinGym deep-mutational-scanning assays.</li>
-          <li><b>Antibody developability</b> — 43 FLAb assays.</li>
-        </ul>
-        <p>
-          Priors come from open LLM agents (Qwen2.5 7B/32B), frontier models (Claude Sonnet 5,
-          Opus 5) and domain foundation models (ESM2). The stress test inverts a prior on purpose:
-          a fixed-weight blend then falls below prior-free BO, while HARIBO's coefficient changes
-          sign and the loop stays ahead of it. See the paper for the full tables.
-        </p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="section is-light-section">
-  <div class="container is-max-desktop content">
-    <h2 class="title is-3 has-text-centered">Reliability and query efficiency</h2>
-    <div class="columns">
-      <div class="column"><h3 class="title is-4">Informative priors</h3><p>HARIBO improves on prior-free BO when prior scores provide useful information beyond candidate features.</p></div>
-      <div class="column"><h3 class="title is-4">Uninformative priors</h3><p>The learned coefficient approaches zero, reducing reliance on guidance unsupported by experimental observations.</p></div>
-      <div class="column"><h3 class="title is-4">Misleading priors</h3><p>Under systematically inverted guidance, HARIBO can learn a negative coefficient and reverse the prior ranking.</p></div>
-    </div>
-    <table><thead><tr><th>Gene-screen query cost</th><th>HARIBO vs. querying every round</th></tr></thead><tbody><tr><td>Model calls</td><td>32–34× fewer</td></tr><tr><td>Tokens</td><td>28–234× fewer</td></tr></tbody></table>
-    <p>These ranges are reported for the gene-screen experiments. See the <a href="https://arxiv.org/abs/2612.08735">paper</a> for individual settings and full comparisons.</p>
-  </div>
-</section>
+<section class="section"><div class="container is-max-desktop"><h2 class="title is-3 has-text-centered">Experimental results</h2><figure class="paper-result"><h3 class="title is-4">AI co-scientist priors</h3><img src="static/images/crop_rounds_domains_qwen32b.svg" alt="Qwen2.5-32B: cumulative hit recall across genes, proteins and antibodies." loading="lazy"><figcaption>Qwen2.5-32B: cumulative hit recall across genes, proteins and antibodies. <a href="https://arxiv.org/html/2612.08735v1#S4.F3">Figure 3 in the paper</a>.</figcaption></figure><figure class="paper-result"><h3 class="title is-4">Frontier AI co-scientist priors</h3><img src="static/images/crop_rounds_domains_sonnet5.svg" alt="Claude Sonnet 5: comparison with a repeatedly queried agent and prior-free BO." loading="lazy"><figcaption>Claude Sonnet 5: comparison with a repeatedly queried agent and prior-free BO. <a href="https://arxiv.org/html/2612.08735v1#S4.F4">Figure 4 in the paper</a>.</figcaption></figure><figure class="paper-result"><h3 class="title is-4">Foundation-model priors</h3><img src="static/images/crop_rounds_fm.svg" alt="scGPT gene priors and ESM2 protein and antibody priors." loading="lazy"><figcaption>scGPT gene priors and ESM2 protein and antibody priors. <a href="https://arxiv.org/html/2612.08735v1#S4.F5">Figure 5 in the paper</a>.</figcaption></figure><figure class="paper-result"><h3 class="title is-4">Learning prior reliability</h3><img src="static/images/crop_trust_three.svg" alt="Learned coefficients over experimental rounds; means and standard errors across seeds." loading="lazy"><figcaption>Learned coefficients over experimental rounds; means and standard errors across seeds. <a href="https://arxiv.org/html/2612.08735v1#S4.F6">Figure 6 in the paper</a>.</figcaption></figure><figure class="paper-result"><h3 class="title is-4">First-batch sensitivity</h3><img src="static/images/crop_coldstart.svg" alt="Discovery recall under original and inverted ESM2 priors." loading="lazy"><figcaption>Discovery recall under original and inverted ESM2 priors. <a href="https://arxiv.org/html/2612.08735v1#S4.F7">Figure 7 in the paper</a>.</figcaption></figure><figure class="paper-result"><h3 class="title is-4">Reliability by gene screen</h3><img src="static/images/crop_trust_trajectory_screens.svg" alt="Per-screen learned coefficients for original, transferred and uninformative priors." loading="lazy"><figcaption>Per-screen learned coefficients for original, transferred and uninformative priors. <a href="https://arxiv.org/html/2612.08735v1#A4.F1">Figure S1 in the paper</a>.</figcaption></figure><figure class="paper-result"><h3 class="title is-4">Discovery by gene screen</h3><img src="static/images/crop_gene_screens_qwen32b.svg" alt="Individual screen trajectories with Qwen2.5-32B and Claude Sonnet 5." loading="lazy"><figcaption>Individual screen trajectories with Qwen2.5-32B and Claude Sonnet 5. <a href="https://arxiv.org/html/2612.08735v1#A4.F2">Figure S2 in the paper</a>.</figcaption></figure></div></section>
 
 <!-- --------------------------------------------------------------- code -->
 <section class="section is-light-section">

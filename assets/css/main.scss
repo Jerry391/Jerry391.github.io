@@ -115,3 +115,9 @@ h1:before, .anchor:before {
 .paper-box .paper-box-text img[src*="img.shields.io"] { width: auto; height: 20px; display: inline-block; vertical-align: middle; box-shadow: none; }
 .paper-box .badge { max-width: 100%; white-space: normal; box-sizing: border-box; }
 @media (max-width: 767px) { .paper-box { gap: 1rem; } .paper-box .paper-box-image, .paper-box .paper-box-text { width: 100%; max-width: 100%; padding: 0; } }
+
+.paper-box { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 1.75rem; padding: 1.75rem 0; }
+.paper-box .paper-box-image, .paper-box .paper-box-text { width: 100%; min-width: 0; max-width: 100%; padding: 0; }
+.paper-box .paper-box-image img { width: 100%; border-radius: 6px; box-shadow: none; }
+.contribution-note { color: #64748b; font-size: 0.85em; margin-top: 0.8rem; }
+@media (max-width: 767px) { .paper-box { grid-template-columns: 1fr; } .paper-box .paper-box-image { order: 1; } .paper-box .paper-box-text { order: 2; } }

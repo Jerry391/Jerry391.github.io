@@ -145,3 +145,6 @@ code { color: var(--ink); }
   .publication-subtitle { font-size: 1.15rem; }
   .regimes { flex-direction: column; }
 }
+
+.paper-result { margin: 0 0 3.5rem; }
+.paper-result figcaption { color: var(--muted); margin-top: 1rem; line-height: 1.6; }
