@@ -12,8 +12,8 @@
     <h3 class="author__name">{{ author.name }}</h3>
     {% if author.pronunciation or author.name_zh %}
       <p class="author__pronunciation">
-        {% if author.pronunciation %}<span class="author__ipa">{{ author.pronunciation }}</span>{% endif %}
         {% if author.name_zh %}<span class="author__name-zh" lang="zh-Hans">{{ author.name_zh }}</span>{% endif %}
+        {% if author.pronunciation %}<span class="author__ipa">{{ author.pronunciation }}</span>{% endif %}
       </p>
     {% endif %}
     {% if author.bio %}<p class="author__bio">{{ author.bio }}</p>{% endif %}

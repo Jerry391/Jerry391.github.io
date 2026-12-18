@@ -23,7 +23,7 @@ baidu_site_verification  :  # get baidu_site_verification from https://ziyuan.ba
 author:
   name             : "Xiaojian Chen"
   name_zh          : "陈晓健"
-  pronunciation    : "/ˌʃaʊˈdʒjɛn ˈtʃen/"
+  pronunciation    : "/ˌʃaʊˈdʒjɛn ˈtʃɛn/"
   avatar           : "images/avator.jpg"
   bio              : "Ph.D. Student @ UW CSE"
   location         : "Seattle, WA"
